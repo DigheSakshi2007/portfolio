@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakshi Purushottam Dighe | Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0a1120;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: #0d162a;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .logo span {
+      color: #14b8a6;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 75px 0;
+      background: linear-gradient(135deg, #0a1120 0%, #111f38 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.15);
+      color: #2dd4bf;
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .headline {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #38bdf8;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: #94a3b8;
+      margin-bottom: 26px;
+      font-size: 1.02rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-block;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: #14b8a6;
+      color: #06101f;
+    }
+
+    .btn-primary:hover {
+      background-color: #0d9488;
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background-color: #16223b;
+      color: #ffffff;
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+
+    .btn-outline:hover {
+      border-color: #38bdf8;
+    }
+
+    .profile-box {
+      background-color: #16223b;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background-color: #0d172a;
+      border: 3px solid #38bdf8;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    /* Sections */
+    section {
+      padding: 65px 0;
+    }
+
+    .alt-bg {
+      background-color: #111b31;
+    }
+
+    .section-tag {
+      color: #14b8a6;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      margin-bottom: 28px;
+      color: #ffffff;
+    }
+
+    .card {
+      background-color: #16223b;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .card h3 {
+      color: #38bdf8;
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      background-color: #0a1120;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #f8fafc;
+    }
+
+    .tag small {
+      color: #2dd4bf;
+      font-weight: 600;
+    }
+
+    .tech {
+      background-color: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .sgpa {
+      display: inline-block;
+      margin-top: 12px;
+      margin-right: 10px;
+      background-color: rgba(20, 184, 166, 0.15);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #ffffff;
+      font-size: 0.9rem;
+    }
+
+    .contact-card {
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px);
+      border-color: #14b8a6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      background-color: #070c18;
+      color: #94a3b8;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav">
+      <a href="#home" class="logo">Sakshi <span>Dighe</span></a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- 1. Home Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Open to Internships &amp; Entry-Level Roles</span>
+        <h1>Sakshi Purushottam Dighe</h1>
+        <div class="headline">B.Sc. Computer Science | Aspiring Data Scientist | Python Developer</div>
+        <p>
+          A passionate Computer Science undergraduate interested in Python development, Data Science, Data Analytics, Artificial Intelligence, and emerging technologies—focused on building practical software solutions.
+        </p>
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary">View My Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="profile-box">
+        <div class="avatar">
+          <img src="sakshi-photo.jpg" alt="Sakshi Purushottam Dighe" />
+        </div>
+        <h3>Sakshi Purushottam Dighe</h3>
+        <p style="color:#94a3b8; font-size:0.9rem; margin-top:4px;">Sangamner, Ahilyanagar, Maharashtra, India</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. About Me -->
+  <section id="about" class="alt-bg">
+    <div class="container">
+      <span class="section-tag">Introduction</span>
+      <h2 class="section-title">About Me</h2>
+      <div class="card">
+        <p style="margin-bottom:12px;">
+          I am a B.Sc. Computer Science student at S. M. B. S. T. College, Sangamner (Savitribai Phule Pune University), with a strong interest in programming, data analysis, Python development, and emerging technologies.
+        </p>
+        <p>
+          I enjoy learning new tools, strengthening my problem-solving abilities, and working on practical projects that apply Python, SQL, and AI concepts to real-world use cases.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Technical Skills -->
+  <section id="skills">
+    <div class="container">
+      <span class="section-tag">Capabilities</span>
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="grid-4">
+        <div class="card">
+          <h3>Programming</h3>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Java <small>(Learning)</small></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Database</h3>
+          <div class="tags">
+            <span class="tag">SQL</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Python Technologies</h3>
+          <div class="tags">
+            <span class="tag">Flask</span>
+            <span class="tag">NumPy <small>(Learning)</small></span>
+            <span class="tag">Pandas <small>(Learning)</small></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Other Interests</h3>
+          <div class="tags">
+            <span class="tag">Data Analysis</span>
+            <span class="tag">Data Science</span>
+            <span class="tag">Artificial Intelligence</span>
+            <span class="tag">Web Development</span>
+            <span class="tag">Generative AI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Projects -->
+  <section id="projects" class="alt-bg">
+    <div class="container">
+      <span class="section-tag">Featured Work</span>
+      <h2 class="section-title">Projects</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="section-tag">Project 1</span>
+          <h3 style="color:#ffffff;">Smart Farm Assistant – A Web-Based System for Crop Disease Detection and Advisory</h3>
+          <p>
+            A web-based application providing plant information, cultivation details, common crop diseases and their prevention and treatment solutions. It helps users search for useful agricultural information.
+          </p>
+          <div class="tags">
+            <span class="tech">Python</span>
+            <span class="tech">Flask</span>
+            <span class="tech">PostgreSQL</span>
+            <span class="tech">PyCharm</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="section-tag">Project 2</span>
+          <h3 style="color:#ffffff;">Smart Plant Disease Detection System</h3>
+          <p>
+            A smart agriculture application that provides plant information and AI-based plant disease detection through uploaded or captured leaf images. It identifies the predicted disease and displays treatment suggestions with a confidence score.
+          </p>
+          <div class="tags">
+            <span class="tech">Python</span>
+            <span class="tech">Flask</span>
+            <span class="tech">MySQL</span>
+            <span class="tech">AI Model</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Research Publications -->
+  <section id="publications">
+    <div class="container">
+      <span class="section-tag">Academic Research</span>
+      <h2 class="section-title">Research Publications</h2>
+      <div class="card">
+        <h3 style="color:#ffffff;">Smart Farm Assistant</h3>
+        <p><strong>Journal:</strong> IJIRCCE &bull; Volume 14, Issue 4, April 2026</p>
+        <p style="color:#38bdf8; margin-top:4px;"><strong>Authors:</strong> Minakshi Tambe and Sakshi Dighe</p>
+        <div style="margin-top:14px;">
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('pub-detail').style.display = (document.getElementById('pub-detail').style.display === 'none' ? 'block' : 'none');">
+            View Publication Details
+          </button>
+        </div>
+        <div id="pub-detail" style="display:none; margin-top:14px; padding:14px; background:#0a1120; border-radius:8px; color:#cbd5e1; font-size:0.92rem;">
+          <strong>Title:</strong> Smart Farm Assistant<br />
+          <strong>Journal:</strong> International Journal of Innovative Research in Computer and Communication Engineering (IJIRCCE)<br />
+          <strong>Issue:</strong> Volume 14, Issue 4, April 2026<br />
+          <strong>Authors:</strong> Minakshi Tambe and Sakshi Dighe
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Certifications & Achievements -->
+  <section id="certifications" class="alt-bg">
+    <div class="container">
+      <span class="section-tag">Credentials</span>
+      <h2 class="section-title">Certifications &amp; Achievements</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>30 Hours Student Development Program</h3>
+          <p>Completed 30 Hours Student Development Program on Gen AI &amp; Agentic AI.</p>
+        </div>
+        <div class="card">
+          <h3>Six-Day National FDP / SDP at SVNIT</h3>
+          <p>Participated in Six-day National Faculty Development / Student Development Program at SVNIT with IEEE Gujarat Section and Pench Solution India.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Education & Learning Journey -->
+  <section id="education">
+    <div class="container">
+      <span class="section-tag">Academic Background</span>
+      <h2 class="section-title">Education</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="section-tag">Currently Pursuing</span>
+          <h3 style="color:#ffffff;">Bachelor of Science in Computer Science (B.Sc. CS)</h3>
+          <p>S. M. B. S. T. College, Sangamner, Savitribai Phule Pune University (SPPU)</p>
+          <div>
+            
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="section-tag">2023–2024</span>
+          <h3 style="color:#ffffff;">HSC (12th)</h3>
+          <p>Completed Higher Secondary Certificate</p>
+          <div>
+            <span class="sgpa">Percentage: 52.50%</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="section-tag">2021–2022</span>
+          <h3 style="color:#ffffff;">SSC (10th)</h3>
+          <p>Completed Secondary School Certificate</p>
+          <div>
+            <span class="sgpa">Percentage: 86.20%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Contact Section -->
+  <section id="contact" class="alt-bg">
+    <div class="container">
+      <span class="section-tag">Connect</span>
+      <h2 class="section-title">Contact</h2>
+      <div class="grid-4">
+        <a href="mailto:sakshidighe31@gmail.com" class="card contact-card">
+          <h3>Email</h3>
+          <p style="word-break:break-word;">sakshidighe31@gmail.com</p>
+        </a>
+
+        <a href="https://www.linkedin.com/in/sakshi-dighe-9470b93b1" target="_blank" rel="noopener noreferrer" class="card contact-card">
+          <h3>LinkedIn</h3>
+          <p style="word-break:break-word;">linkedin.com/in/sakshi-dighe-9470b93b1</p>
+        </a>
+
+        <a href="https://github.com/DigheSakshi2007" target="_blank" rel="noopener noreferrer" class="card contact-card">
+          <h3>GitHub</h3>
+          <p style="word-break:break-word;">github.com/DigheSakshi2007</p>
+        </a>
+
+        <div class="card contact-card">
+          <h3>Location</h3>
+          <p>Sangamner, Ahilyanagar, Maharashtra, India</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Footer -->
+  <footer>
+    <div class="container">
+      <p>Designed with passion and curiosity. Always learning, always growing.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
